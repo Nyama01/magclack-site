@@ -1,0 +1,385 @@
+/* MagClack の Web サイト
+   生成り色の紙の上に、紺の文字。差し色はアプリのブルー、からし色、テラコッタ。
+   英字の見出しは Avenir Next（iPhone・Mac に入っている書体）。 */
+:root {
+  --paper:#F1ECE4; --paper-2:#E8E1D6; --white:#FFFDF9;
+  --ink:#1F2537; --sub:#5E6272; --line:#D9D1C4;
+  --blue:#3A7BF0; --navy:#1E2A4F; --mustard:#F2BE45; --terra:#E0775A; --orange:#F5913A;
+  --en:"Avenir Next","Avenir","Futura","Helvetica Neue",sans-serif;
+  --ja:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--paper); color:var(--ink); line-height:1.9; font-size:16px; font-family:var(--ja);
+  font-feature-settings:"palt"; letter-spacing:.02em; -webkit-font-smoothing:antialiased; }
+a { color:var(--navy); text-underline-offset:4px; }
+img { max-width:100%; }
+.wrap { max-width:1080px; margin-left:auto; margin-right:auto; padding:0 24px; }
+h1, h2, h3 { line-height:1.45; letter-spacing:.04em; font-weight:700; margin:0; }
+.sp { display:inline; }
+
+/* ヘッダー */
+header.site { position:absolute; top:0; left:0; right:0; z-index:5; padding:30px 0 18px; }
+body.sub header.site { position:static; }
+header.site .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand { display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none;
+  font-family:var(--en); font-weight:700; font-size:1.4rem; letter-spacing:.02em; }
+.brand img { width:44px; height:44px; border-radius:10px; }
+nav a { margin-left:20px; font-size:.85rem; text-decoration:none; color:var(--ink); }
+
+/* 有機的な図形 */
+.blob { position:absolute; z-index:0; pointer-events:none; }
+.blob path { fill:currentColor; }
+
+/* ファーストビュー */
+.hero { position:relative; overflow:hidden; padding:124px 0 120px; background:#E7DFD2; }
+.hero-wave { position:absolute; left:0; right:0; bottom:-1px; width:100%; height:70px; z-index:2; color:var(--paper); }
+.hero-wave path { fill:currentColor; }
+.blob-d { color:var(--terra); width:240px; left:-110px; top:760px; transform:rotate(-12deg); }
+.blob-a { color:var(--blue); width:175%; right:-70%; top:auto; bottom:-10%; }
+.blob-b { color:var(--mustard); width:120px; left:-36px; top:110px; }
+.hero-in { position:relative; z-index:1; display:grid; gap:44px; align-items:center; }
+.eyebrow { font-size:.8rem; color:var(--sub); margin:0 0 14px; letter-spacing:.12em; }
+.hero h1 { font-size:clamp(2rem, 8.4vw, 3.4rem); font-weight:800; letter-spacing:.06em; line-height:1.4; margin:0 0 20px; }
+.hero h1 span { display:block; white-space:nowrap; }
+.hero h1 .hl { color:var(--blue); font-style:normal; font-size:1.15em; letter-spacing:.04em; }
+.lead { font-size:1rem; margin:0 0 28px; }
+.req { color:var(--sub); font-size:.78rem; margin:16px 0 0; line-height:1.8; }
+.badge { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:2px 32px 0; border-radius:999px;
+  background:var(--blue); color:#fff; font-weight:700; font-size:.95rem; line-height:1; text-decoration:none; letter-spacing:.08em;
+  box-shadow:0 10px 20px -12px rgba(58,123,240,.8); }
+.badge.soon { background:var(--blue); }
+.hero-art { position:relative; display:flex; flex-direction:column; align-items:center; padding:10px 0; }
+/* アプリの「？」の画面のイラストを、青い図形の上に白い線で */
+.hero-duo { order:1; }
+.hero-illust { order:2; position:relative; z-index:3; display:block; width:min(330px, 86%); margin:150px -8px 0 0; align-self:flex-end; }
+.hero-illust img { display:block; width:100%; height:auto; filter:brightness(0) invert(1); }
+/* 吹き出し「Clack!」：イラストと同じ白い線で、手元に向けて */
+.hero-illust .clack { position:absolute; left:12%; bottom:94%; width:66%; height:auto; overflow:visible; }
+.hero-illust .clack text { fill:#fff; font-family:var(--en); font-weight:800; font-style:italic; font-size:70px; letter-spacing:-.01em; }
+
+/* iPhone の枠 */
+.phone { margin:0; width:232px; flex:none; padding:8px; border-radius:44px; background:#16181D;
+  box-shadow:0 30px 50px -24px rgba(31,37,55,.45), 0 0 0 1px #2C2F37 inset; }
+.phone img, .phone video { display:block; width:100%; height:auto; border-radius:36px; background:#E4E6E9; }
+.phone.big { width:min(262px, 62vw); position:relative; z-index:2; }
+/* メインビジュアル：手前にボード、奥にカレンダー（2 台組） */
+.hero-duo { position:relative; padding:0 0 0 0; transform:translateX(-14%); }
+.phone.behind { position:absolute; z-index:1; width:min(236px, 56vw); left:58%; top:-6%; transform:rotate(6deg);
+  box-shadow:0 26px 44px -26px rgba(31,37,55,.5), 0 0 0 1px #2C2F37 inset; }
+
+/* マグネット（光沢は付けず、つや消しの樹脂の質感に） */
+.mag { position:absolute; top:-9px; left:50%; width:22px; height:22px; margin-left:-11px; border-radius:50%;
+  box-shadow:0 2px 2px rgba(0,0,0,.18), 0 5px 8px -3px rgba(0,0,0,.28), inset 0 -2px 0 rgba(0,0,0,.12); }
+.mag-terra { background:var(--terra); }
+.mag-navy { background:var(--navy); }
+.mag-mustard { background:var(--mustard); }
+
+/* セクション見出し：太い英字 + 日本語 */
+main > section { margin-top:112px; margin-bottom:112px; }
+main > section.about { margin-top:72px; }
+.sec-title { margin:0 0 40px; }
+.sec-title .en { font-family:var(--en); font-weight:800; font-size:clamp(2.6rem, 11vw, 4.4rem); line-height:1; letter-spacing:.01em;
+  color:var(--navy); margin:0 0 12px; }
+.sec-title h2 { font-size:clamp(1.05rem, 4vw, 1.3rem); }
+
+/* About */
+.about-grid { display:grid; gap:24px; }
+.about-illust { margin:0 auto; max-width:420px; }
+.about-illust img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+.about-body { max-width:640px; }
+.about-lead { font-size:1.08rem; font-weight:700; }
+.worries { list-style:none; margin:28px 0; padding:0; border-top:1px solid var(--line); }
+.worries li { padding:16px 0; border-bottom:1px solid var(--line); }
+.about-body p { margin:0 0 16px; }
+
+/* できること */
+.features { background:#FFFFFF; padding:96px 0 0; margin:0 !important; overflow:hidden; }
+/* 機能ごとに、白と薄いベージュを交互に（画面の端まで色を広げる） */
+.feature { position:relative; background:#FFFFFF; box-shadow:0 0 0 100vmax #FFFFFF; clip-path:inset(0 -100vmax); }
+.feature:nth-of-type(even) { background:#F7F2EA; box-shadow:0 0 0 100vmax #F7F2EA; }
+.feature { display:grid; gap:32px; align-items:center; padding:64px 0 72px; }
+.f-num { font-family:var(--en); font-weight:800; font-size:clamp(4.5rem, 18vw, 7.5rem); line-height:.9; letter-spacing:-.02em;
+  color:var(--navy); margin:0 0 18px; }
+.f-en { font-family:var(--en); font-weight:800; font-size:clamp(1.9rem, 7.6vw, 2.9rem); line-height:1.1; letter-spacing:.02em;
+  text-transform:uppercase; color:var(--blue); margin:0 0 14px; }
+.f-en .tag { font-size:.9rem; padding:2px 9px; vertical-align:middle; }
+.feature h3 { font-size:clamp(1.35rem, 5vw, 1.75rem); margin:0 0 16px; }
+.feature p { margin:0; }
+.feature .f-more { margin-top:14px; color:var(--sub); font-size:.95rem; }
+.f-art { display:flex; justify-content:center; gap:18px; position:relative; }
+.f-art.pair .phone { width:min(196px, 42vw); padding:7px; border-radius:36px; }
+.f-art.pair .phone img { border-radius:29px; }
+.f-art.duo { padding:0 64px 40px 0; }
+.f-art.duo .phone { width:min(200px, 46vw); padding:7px; border-radius:36px; }
+.f-art.duo .phone img { border-radius:29px; }
+.f-art.duo .phone:first-child { position:relative; z-index:1; }
+.f-art.duo .phone.back { position:absolute; left:calc(50% - 30px); top:40px; z-index:0; transform:scale(.88); transform-origin:top left; }
+.tag { display:inline-block; font-family:var(--en); font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:none;
+  color:#fff; background:var(--terra); border-radius:2px; padding:0 7px; vertical-align:2px; }
+
+
+/* 使い方の例（サンプルボード） */
+.uc-lead { margin:-12px 0 36px; }
+.uc-list { display:grid; gap:48px; }
+.uc { margin:0; }
+.board { position:relative; aspect-ratio:3/4; border-radius:6px; overflow:hidden; container-type:inline-size;
+  box-shadow:0 1px 2px rgba(0,0,0,.1), 0 24px 40px -26px rgba(31,37,55,.55); }
+.bd-steel { background:#E4E6E9 repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 1px, rgba(0,0,0,.025) 1px 2px, transparent 2px 3px); }
+.bd-black { background:#2B2B2E repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }
+.bd-cork { background-color:#C98F55;
+  background-image:radial-gradient(rgba(110,62,25,.4) .8px, transparent 1.4px), radial-gradient(rgba(255,230,190,.35) .8px, transparent 1.4px), radial-gradient(rgba(90,50,20,.25) 1.2px, transparent 2px);
+  background-size:7px 7px, 11px 11px, 17px 17px; background-position:0 0, 3px 5px, 8px 2px; }
+
+.bd-white { background:#FDFDFD; box-shadow:0 1px 2px rgba(0,0,0,.1), 0 24px 40px -26px rgba(31,37,55,.55), inset 0 0 0 1px #E6E2DA; }
+/* 卒園式のプログラム */
+.board .program { padding:3.4cqw 3cqw; text-align:center; border:.25cqw solid #E9C7CF; }
+.board .program .p-sub { font-size:1.3cqw; color:#666; }
+.board .program .p-title { font-size:3.2cqw; font-weight:700; line-height:1.3; margin:1.6cqw 0 .8cqw; color:#8C3B52; }
+.board .program .p-school { font-size:1.5cqw; margin-bottom:2cqw; }
+.board .program ol { text-align:left; margin:0; padding:1.6cqw 0 0 3.6cqw; border-top:.15cqw solid #E9C7CF; font-size:1.4cqw; line-height:1.8; }
+/* ポストカード（写真面） */
+.board .postcard { background:#fff; padding:1.6cqw 1.6cqw 2.4cqw; }
+.board .pc-photo { position:relative; aspect-ratio:4/3; overflow:hidden;
+  background:linear-gradient(180deg, #7EC3E6 0%, #BFE3F2 52%, #2E9CC4 52%, #1D7FA8 100%); }
+.board .pc-photo .sun { position:absolute; width:9cqw; height:9cqw; border-radius:50%; background:#FFE9A8; right:14%; top:12%; box-shadow:0 0 4cqw #FFF4CC; }
+.board .pc-photo .sea { position:absolute; left:0; right:0; top:52%; height:6%; background:repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 2cqw, transparent 2cqw 5cqw); }
+.board .pc-photo::after { content:""; position:absolute; left:-5%; right:40%; bottom:-6%; height:26%; background:#F3E3C3; border-radius:50% 60% 0 0; }
+.board .pc-cap { margin:1.2cqw 0 0; font-family:var(--en); font-weight:700; font-size:1.6cqw; letter-spacing:.2em; text-align:center; color:#2E5F7A; }
+/* 子どもの手紙 */
+.board .letter { background:#fff repeating-linear-gradient(180deg, transparent 0 5.4cqw, #CFE3F5 5.4cqw 5.6cqw); padding:4cqw 3cqw 2.4cqw 4cqw;
+  font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",var(--ja); font-size:2.6cqw; line-height:2.1; color:#3A4C9E; letter-spacing:.06em; }
+.board .letter p { margin:0; }
+.board .letter .lt-from { text-align:right; color:#D0566E; }
+/* コンサートのチケット */
+.board .ticket { display:grid; grid-template-columns:1fr 22%; background:#1E2A4F; color:#fff; }
+.board .ticket .tk-main { padding:2.4cqw 2.6cqw; border-right:.3cqw dashed rgba(255,255,255,.5); }
+.board .ticket p { margin:0; }
+.board .ticket .tk-en { font-family:var(--en); font-weight:700; font-size:1.4cqw; letter-spacing:.2em; color:#F2BE45; }
+.board .ticket .tk-ttl { font-weight:800; font-size:2.6cqw; margin:.6cqw 0; }
+.board .ticket .tk-info { font-size:1.35cqw; line-height:1.6; color:#D9DEEA; }
+.board .ticket .tk-stub { display:grid; place-items:center; text-align:center; font-family:var(--en); font-weight:700; font-size:1.6cqw; color:#F2BE45; }
+
+/* 貼ったもの（紙・付箋）の共通：影と傾き */
+.board .sh { position:absolute; transform:rotate(var(--r, 0deg));
+  box-shadow:0 .2cqw .3cqw rgba(0,0,0,.18), 0 1.8cqw 3cqw -1.6cqw rgba(0,0,0,.5); }
+.board .sh.img img { display:block; width:100%; height:auto; }
+
+/* 印刷物 */
+.board .doc { background:linear-gradient(180deg, #fff 0%, #FAFAF7 100%); color:#222; padding:3cqw 3cqw 2.6cqw;
+  font-family:var(--ja); font-size:1.55cqw; line-height:1.55; letter-spacing:0; overflow:hidden; }
+.board .doc p { margin:0; }
+.board .doc.a4 { aspect-ratio:210/297; }
+.board .mincho { font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; }
+.board .doc .d-date, .board .doc .d-from { text-align:right; }
+.board .doc .d-ttl { font-weight:700; font-size:2.3cqw; text-align:center; margin:2cqw 0 1.6cqw; }
+.board .doc .d-ttl.c, .board .doc .c { text-align:center; }
+.board .doc .d-sub { font-size:1.35cqw; text-align:center; color:#555; margin:-1cqw 0 1.4cqw; }
+.board .doc .d-body { margin:0 0 1.2cqw; }
+.board .doc .d-ki { text-align:center; margin:1.2cqw 0; }
+.board .doc .d-ijo { text-align:right; }
+.board .doc .d-big { font-weight:700; font-size:2.6cqw; margin:1.6cqw 0; }
+.board .doc .d-foot { font-size:1.3cqw; color:#555; margin-top:1.2cqw; }
+.board .shift table { width:100%; border-collapse:collapse; font-size:1.45cqw; text-align:center; }
+.board .shift th, .board .shift td { border:.18cqw solid #8A8F98; padding:.5cqw 0; font-weight:400; }
+.board .shift tr:first-child th { background:#E9EDF3; }
+.board .shift tr th:first-child { background:#F3F4F6; width:16%; }
+.board .shift tr.me td, .board .shift tr.me th { background:#FFF3A6; font-weight:700; }
+.board .half { padding:3.4cqw 3cqw; }
+/* チラシ */
+.board .flyer { padding:0 0 2cqw; }
+.board .flyer .f-head { background:#E0775A; color:#fff; font-family:var(--en); font-weight:800; letter-spacing:.3em; font-size:1.6cqw; text-align:center; padding:1.6cqw 0 0; }
+.board .flyer .f-title { background:#E0775A; color:#fff; font-weight:800; font-size:3.6cqw; text-align:center; padding:.4cqw 0 2.4cqw; margin-bottom:2cqw; letter-spacing:.06em; }
+.board .flyer .d-body, .board .flyer dl, .board .flyer .f-note { margin-left:3cqw; margin-right:3cqw; }
+.board .flyer dl { display:grid; grid-template-columns:auto 1fr; gap:.8cqw 2cqw; margin-top:1.6cqw; margin-bottom:2cqw; padding:1.6cqw 0; border-top:.18cqw solid #E0775A; border-bottom:.18cqw solid #E0775A; }
+.board .flyer dt { font-weight:700; color:#E0775A; }
+.board .flyer dd { margin:0; }
+.board .flyer .f-note { text-align:center; font-weight:700; background:#FFF3E9; padding:1cqw; }
+/* 旅のしおり */
+.board .shiori { padding:3cqw; border:.5cqw double #2FB7C9; }
+.board .shiori .s-title { font-weight:800; font-size:3cqw; line-height:1.35; text-align:center; margin:1.2cqw 0 1cqw; color:#1E4F66; }
+.board .shiori .s-date { font-family:var(--en); text-align:center; font-size:1.4cqw; letter-spacing:.1em; color:#2FB7C9; margin-bottom:2cqw; }
+.board .shiori table { width:100%; border-collapse:collapse; font-size:1.5cqw; }
+.board .shiori th { text-align:left; font-family:var(--en); color:#2FB7C9; width:22%; padding:.7cqw 0; border-bottom:.15cqw dotted #9FD3DD; font-weight:700; }
+.board .shiori td { padding:.7cqw 0; border-bottom:.15cqw dotted #9FD3DD; }
+
+/* 付箋（アプリの付箋と同じ、四角に太字） */
+.board .note { aspect-ratio:1/1; display:grid; place-items:center; text-align:center; padding:2cqw;
+  font-weight:700; font-size:3.6cqw; line-height:1.35; color:#2B2B2E; }
+.note.y { background:#FFF3A6; } .note.p { background:#FFD3DE; } .note.b { background:#CDE9FA; } .note.g { background:#D6F2C9; }
+
+/* マグネット・ピン・マスキングテープ */
+.board .mag { width:4.6cqw; height:4.6cqw; margin-left:-2.3cqw; top:-1.6cqw; z-index:2; }
+.board .pin { position:absolute; z-index:2; top:-.8cqw; left:50%; width:3.2cqw; height:3.2cqw; margin-left:-1.6cqw; border-radius:50%;
+  background:#E5484D; box-shadow:0 .6cqw .8cqw rgba(0,0,0,.35), inset 0 -.5cqw 0 rgba(0,0,0,.18); }
+.board .tape { position:absolute; z-index:2; top:-2cqw; left:50%; width:16cqw; height:4.4cqw; margin-left:-8cqw; transform:rotate(-4deg);
+  background:repeating-linear-gradient(45deg, rgba(242,190,69,.78) 0 1.1cqw, rgba(255,243,200,.78) 1.1cqw 2.2cqw); }
+.uc figcaption { margin-top:22px; }
+.uc-en { font-family:var(--en); font-weight:800; font-size:1.5rem; letter-spacing:.04em; text-transform:uppercase; color:var(--blue); margin:0 0 2px; line-height:1.2; }
+.uc-en .tag { font-size:.7rem; vertical-align:middle; }
+.uc h3 { font-size:1.1rem; margin:0 0 8px; }
+.uc figcaption > p:last-child { margin:0; font-size:.93rem; color:var(--sub); }
+.uc-note { margin-top:28px; }
+
+/* ほかにも */
+.more-list { display:grid; border-top:1px solid var(--line); }
+.more-item { display:grid; grid-template-columns:72px 1fr; gap:18px; align-items:start; padding:22px 0; border-bottom:1px solid var(--line); }
+.more-item.no-img { grid-template-columns:1fr; }
+.more-item img { width:72px; height:112px; object-fit:cover; object-position:top; border-radius:2px; border:1px solid var(--line); }
+.more-item h3 { font-size:1.02rem; margin:0 0 4px; }
+.more-item p { margin:0; font-size:.92rem; color:var(--sub); }
+
+/* プライバシー（紺の帯） */
+.privacy { position:relative; margin:0 !important; }
+.wave { display:block; width:100%; height:56px; color:var(--navy); margin-bottom:-1px; }
+.wave path { fill:currentColor; }
+.privacy-in { background:var(--navy); color:#F4F1EA; padding:48px 0 96px; }
+.privacy .sec-title .en { color:var(--mustard); }
+.privacy-lead { max-width:760px; margin:0 0 32px; }
+.privacy-list { margin:0; border-top:1px solid rgba(255,255,255,.18); max-width:760px; }
+.privacy-list div { display:grid; gap:4px; padding:18px 0; border-bottom:1px solid rgba(255,255,255,.18); }
+.privacy-list dt { font-size:.8rem; letter-spacing:.12em; color:var(--mustard); }
+.privacy-list dd { margin:0; }
+.more-a { display:inline-block; margin-top:24px; color:#fff; font-size:.92rem; }
+
+/* 料金：比較表 */
+.price-lead { max-width:760px; margin:0 0 36px; }
+.price-lead .pl-big { font-size:clamp(1.25rem, 4.6vw, 1.6rem); font-weight:800; margin:0 0 10px; }
+.price-lead p { margin:0; }
+.ptable-wrap { background:var(--white); border-radius:20px; padding:0 0 8px; box-shadow:0 1px 2px rgba(0,0,0,.05), 0 20px 40px -30px rgba(31,37,55,.5); overflow:hidden; }
+.ptable { width:100%; border-collapse:collapse; table-layout:fixed; }
+.ptable col, .ptable th:first-child { width:52%; }
+.ptable thead th { padding:0; vertical-align:bottom; }
+.ptable .ph { padding:22px 8px 18px; color:#fff; text-align:center; }
+.ptable .ph.free { background:#5E6272; }
+.ptable .ph.pro { background:var(--blue); }
+.ptable .ph span { display:block; }
+.ptable .pn { font-size:.85rem; font-weight:700; letter-spacing:.06em; }
+.ptable .pp { font-family:var(--en); font-weight:700; font-size:2.3rem; line-height:1.1; margin:4px 0 2px; }
+.ptable .pp small { font-family:var(--ja); font-size:.9rem; margin-left:3px; }
+.ptable .pd { font-size:.72rem; opacity:.9; }
+.ptable tbody tr:nth-child(odd) { background:#F8F5EF; }
+.ptable tbody th { text-align:left; font-weight:700; font-size:.92rem; padding:14px 10px 14px 18px; }
+.ptable .rl { display:flex; gap:12px; align-items:flex-start; }
+.ptable .pi { width:22px; height:22px; flex:none; color:var(--navy); margin-top:1px; }
+.ptable .lbl small { display:block; font-weight:400; font-size:.75rem; color:var(--sub); line-height:1.5; margin-top:2px; }
+.ptable td { text-align:center; vertical-align:middle; padding:12px 6px; }
+.ptable td.pro-col { background:rgba(58,123,240,.06); }
+.ck { display:inline-block; width:24px; height:24px; border-radius:50%; vertical-align:middle; }
+.ck.yes { background:#5E6272 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+.pro-col .ck.yes { background-color:var(--blue); }
+.ck.no { border:1.5px solid #D3CCC0; }
+.ptable .txt { font-size:.85rem; color:var(--sub); }
+.ptable .txt.strong { color:var(--blue); font-weight:700; }
+.note { color:var(--sub); font-size:.85rem; }
+.pricing > .note { margin-top:20px; }
+
+/* よくある質問 */
+.faq > details, .faq > .more-link { max-width:880px; }
+details { border-bottom:1px solid var(--line); padding:18px 0; }
+.faq .sec-title + details, .doc h2 + details { border-top:1px solid var(--line); }
+summary { cursor:pointer; font-weight:700; list-style:none; position:relative; padding-right:36px; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:""; position:absolute; right:6px; top:.55em; width:9px; height:9px;
+  border-right:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink); transform:rotate(45deg); transition:transform .2s; }
+details[open] summary::after { transform:rotate(-135deg); top:.8em; }
+details p { margin:12px 0 0; color:var(--sub); }
+.more-link { margin-top:28px; }
+
+/* 最後のボタン */
+.cta { position:relative; overflow:hidden; text-align:center; padding:110px 0 120px; margin:0 !important; background:var(--paper-2); }
+.cta .wrap { position:relative; z-index:1; }
+.blob-c { color:var(--mustard); width:min(520px, 110vw); left:50%; top:50%; transform:translate(-50%, -50%) rotate(20deg); }
+.cta img { border-radius:19px; box-shadow:0 14px 24px -12px rgba(31,37,55,.45); }
+.cta h2 { font-size:clamp(1.4rem, 5.4vw, 2rem); font-weight:800; margin:22px 0 28px; }
+
+/* フッター */
+footer { padding:40px 0 56px; color:var(--sub); font-size:.8rem; background:var(--paper); }
+footer p { margin:6px 0; }
+footer .links a { color:var(--ink); margin-right:20px; text-decoration:none; }
+footer .copy { font-family:var(--en); margin-top:18px; }
+footer .tm { font-size:.72rem; }
+
+/* サポート・プライバシー（文書のページ） */
+.doc { max-width:780px; padding-top:32px; padding-bottom:64px; }
+.doc h1 { font-size:1.7rem; font-weight:800; margin:16px 0 24px; }
+.doc h2 { font-size:1.1rem; margin:44px 0 12px; }
+.doc h3 { font-size:1rem; margin:24px 0 6px; }
+.doc ul { padding-left:1.3em; }
+.doc li { margin:4px 0; }
+.contact { background:var(--white); border-radius:2px; padding:20px 24px; margin:22px 0; display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; border-left:4px solid var(--blue); }
+.contact span { font-size:.8rem; color:var(--sub); letter-spacing:.1em; }
+.contact a { font-weight:700; font-size:1.1rem; word-break:break-all; }
+
+/* 広い画面 */
+@media (min-width:820px) {
+  .sp { display:none; }
+  .hero { padding:164px 0 150px; }
+  .blob-d { width:340px; left:-190px; top:auto; bottom:-150px; }
+  .hero-wave { height:90px; }
+  .hero .hero-in { max-width:1240px; grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr); gap:16px; }
+  .hero .phone.big { width:244px; }
+  .hero .phone.behind { width:216px; }
+  .hero-art { display:block; height:640px; padding:0; }
+  .hero-duo { position:absolute; left:2%; top:24px; transform:none; }
+  .hero-illust { position:absolute; right:-96px; top:290px; bottom:auto; width:63%; margin:0; z-index:0; }
+  .hero h1 { font-size:clamp(2rem, 3vw, 2.6rem); }
+  .blob-a { width:720px; right:-220px; left:auto; top:0; bottom:auto; }
+  .blob-b { left:46%; top:auto; bottom:40px; width:140px; }
+  .sec-title { display:flex; align-items:baseline; gap:28px; flex-wrap:wrap; }
+  .sec-title .en { margin:0; }
+  .about-grid { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:64px; align-items:center; }
+  .about-illust { max-width:500px; margin:0; }
+  .about-body { margin-left:auto; }
+  .feature { grid-template-columns:1fr 1fr; gap:72px; padding:88px 0; }
+  .feature.rev .f-text { order:2; }
+  .more-list { grid-template-columns:1fr 1fr; column-gap:56px; }
+  .uc-list { grid-template-columns:repeat(3, 1fr); gap:32px; }
+  .ptable th:first-child { width:46%; }
+  .ptable tbody th { padding-left:28px; font-size:.98rem; }
+  .ptable .pp { font-size:2.8rem; }
+  .privacy-list div { grid-template-columns:160px 1fr; gap:24px; }
+}
+@media (max-width:420px) {
+}
+@media (max-width:520px) {
+  header.site { padding-top:24px; }
+  .brand { font-size:1.2rem; gap:8px; }
+  .brand img { width:38px; height:38px; border-radius:9px; }
+  nav a { margin-left:14px; font-size:.8rem; }
+}
+@media (max-width:520px) {
+  .ptable th:first-child { width:50%; }
+  .ptable .ph { padding:16px 4px 14px; }
+  .ptable .pn { font-size:.68rem; letter-spacing:0; }
+  .ptable .pp { font-size:1.7rem; }
+  .ptable .pp small { font-size:.7rem; }
+  .ptable .pd { font-size:.6rem; }
+  .ptable tbody th { padding:12px 6px 12px 12px; font-size:.84rem; }
+  .ptable .rl { gap:8px; }
+  .ptable .pi { width:18px; height:18px; }
+  .ptable .lbl small { font-size:.68rem; }
+  .ptable .txt { font-size:.72rem; }
+  .ck { width:21px; height:21px; }
+}
+@media (min-width:820px) and (max-width:1399px) {
+  .hero-illust { right:-20px; top:310px; width:59%; }
+  .hero-illust .clack { left:18%; }
+}
+
+/* 矢印の先についてくるマグネットと、クリックで貼るマグネット（マウスのときだけ。assets/magnet.js） */
+html { overflow-x:clip; }
+.mag-follower { position:fixed; left:0; top:0; z-index:60; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%;
+  pointer-events:none; background:var(--c, #3A7BF0); opacity:0; transition:opacity .2s;
+  box-shadow:0 3px 3px rgba(0,0,0,.16), 0 10px 14px -6px rgba(0,0,0,.35), inset 0 -2px 0 rgba(0,0,0,.14); will-change:transform; }
+.mag-follower.on { opacity:1; }
+.mag-follower.back { animation:magback .32s ease-out both; }
+@keyframes magback { from { opacity:0; scale:.3; } to { opacity:1; scale:1; } }
+.mag-drop { position:absolute; z-index:50; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; pointer-events:none;
+  background:var(--c, #3A7BF0);
+  box-shadow:0 2px 2px rgba(0,0,0,.18), 0 6px 10px -3px rgba(0,0,0,.35), inset 0 -2px 0 rgba(0,0,0,.14); }
+.mag-drop.snap { animation:magsnap .24s cubic-bezier(.2,1.7,.4,1) both; }
+@keyframes magsnap {
+  from { transform:scale(1.7); opacity:.35; box-shadow:0 16px 20px -8px rgba(0,0,0,.25); }
+  to   { transform:scale(1); opacity:1; }
+}
