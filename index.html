@@ -16,16 +16,31 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="assets/magnet.js" defer></script>
+<script src="assets/menu.js" defer></script>
 </head>
 <body class="home">
 <header class="site"><div class="wrap">
 <a class="brand" href="./"><img draggable="false" src="assets/icon.png" alt="" width="44" height="44">MagClack</a>
-<nav><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a></nav>
+<nav class="gnav" aria-label="メニュー"><a href="./#about">はじめに</a><a href="./#allinone">ひとつにまとまる</a><a href="./#features">できること</a><a href="./#usecases">使い方の例</a><a href="./#privacy">プライバシー</a><a href="./#pricing">料金</a><a href="./#faq">よくある質問</a><a class="gnav-sub" href="support.html">サポート</a></nav>
+<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gmenu"><span></span><span></span></button>
 </div></header>
+<div class="gmenu" id="gmenu" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+<div class="gm-in">
+<div class="gm-head"><a class="brand" href="./"><img draggable="false" src="assets/icon.png" alt="" width="44" height="44">MagClack</a>
+<button class="menu-close" type="button" aria-label="メニューを閉じる"><span></span><span></span></button></div>
+<ol class="gm-list"><li><a href="./#about"><span class="gm-num" aria-hidden="true">01</span><span class="gm-t"><span class="gm-en">About</span><span class="gm-ja">はじめに</span></span></a></li><li><a href="./#allinone"><span class="gm-num" aria-hidden="true">02</span><span class="gm-t"><span class="gm-en">All in one</span><span class="gm-ja">ひとつにまとまる</span></span></a></li><li><a href="./#features"><span class="gm-num" aria-hidden="true">03</span><span class="gm-t"><span class="gm-en">Features</span><span class="gm-ja">できること</span></span></a></li><li><a href="./#usecases"><span class="gm-num" aria-hidden="true">04</span><span class="gm-t"><span class="gm-en">Use cases</span><span class="gm-ja">使い方の例</span></span></a></li><li><a href="./#privacy"><span class="gm-num" aria-hidden="true">05</span><span class="gm-t"><span class="gm-en">Privacy</span><span class="gm-ja">プライバシー</span></span></a></li><li><a href="./#pricing"><span class="gm-num" aria-hidden="true">06</span><span class="gm-t"><span class="gm-en">Price</span><span class="gm-ja">料金</span></span></a></li><li><a href="./#faq"><span class="gm-num" aria-hidden="true">07</span><span class="gm-t"><span class="gm-en">FAQ</span><span class="gm-ja">よくある質問</span></span></a></li></ol>
+<p class="gm-sub"><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></p>
+</div>
+</div>
 
 <section class="hero">
 <svg class="blob blob-b" viewBox="0 0 200 200" aria-hidden="true"><path d="M152 34c26 22 40 60 30 93-11 33-46 60-82 63S27 170 17 136C6 102 22 52 55 31s71-19 97 3z"/></svg>
 <svg class="blob blob-d" viewBox="0 0 400 400" aria-hidden="true"><path d="M290 52c44 30 78 82 74 136-5 54-48 110-104 140-56 31-125 36-170 6S24 236 30 178c6-57 47-112 98-136 51-25 118-20 162 10z"/></svg>
+<svg class="blob blob-e" viewBox="0 0 200 200" aria-hidden="true"><path d="M152 34c26 22 40 60 30 93-11 33-46 60-82 63S27 170 17 136C6 102 22 52 55 31s71-19 97 3z"/></svg>
+<svg class="blob blob-f" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>
+<svg class="blob blob-g" viewBox="0 0 200 200" aria-hidden="true"><path d="M152 34c26 22 40 60 30 93-11 33-46 60-82 63S27 170 17 136C6 102 22 52 55 31s71-19 97 3z"/></svg>
+<svg class="blob blob-h" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>
+<svg class="blob blob-i" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke-width="10"/></svg>
 <div class="wrap hero-in">
 <div class="hero-copy">
 <p class="eyebrow">お便り・ToDo・予定の、家族のボード</p>
@@ -35,6 +50,7 @@
 <p class="req">無料で始められます（はじめの 1 週間は、すべての機能を試せます）<br>iPhone・iOS 26 以上</p>
 </div>
 <div class="hero-art">
+<div class="stage">
 <svg class="blob blob-a" viewBox="0 0 600 600" aria-hidden="true"><path d="M421 66c66 41 125 112 128 190 3 79-50 164-120 222-70 57-157 86-238 64S36 446 26 361C15 276 63 180 128 117 193 54 355 25 421 66z"/></svg>
 <div class="hero-illust"><svg class="clack" viewBox="0 0 300 220" role="img" aria-label="Clack!（パチッ）"><path d="M44 34C84 8 214 6 256 36c34 24 34 92 0 118-26 20-58 22-78 22l-10 38-24-38c-44 2-104-6-126-34C-6 112-2 60 44 34z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><text x="148" y="118" text-anchor="middle">Clack!</text></svg><img draggable="false" src="assets/hero-illust.png" alt="冷蔵庫にお便りを貼る女性のイラスト" width="1200" height="675" fetchpriority="high"></div>
 <div class="hero-duo">
@@ -43,11 +59,12 @@
 </div>
 </div>
 </div>
+</div>
 <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52C180 12 420 0 700 34s560 52 740 6v50z"/></svg>
 </section>
 
 <main>
-<section class="wrap about">
+<section class="wrap about" id="about">
 <header class="sec-title"><p class="en" aria-hidden="true">About</p><h2>冷蔵庫の扉が、お便りでいっぱい。</h2></header>
 <div class="about-grid">
 <figure class="about-illust"><img draggable="false" src="assets/about-worry.png" alt="プリントでいっぱいの冷蔵庫の前で、頭に手を当てて困っている女性のイラスト" width="1920" height="1215" loading="lazy"></figure>
@@ -63,40 +80,43 @@
 </div>
 </section>
 
-<section class="allinone">
+<section class="allinone" id="allinone">
 <div class="wrap">
 <header class="sec-title"><p class="en" aria-hidden="true">All in one</p><h2>バラバラだった家のことを、ひとつに。</h2></header>
-<p class="aio-lead">お便りは冷蔵庫、ToDo はメモ、予定はカレンダー、家族への連絡はメッセージ。<br class="pc-br">家のことが、あちこちに散らばっていませんか。</p>
-<div class="aio-fig">
-<div class="aio-before">
-<p class="aio-label">これまで</p>
-<ul class="scatter">
-<li class="s1"><b>お便り</b><span>冷蔵庫の扉</span></li>
-<li class="s2"><b>ToDo</b><span>メモ</span></li>
-<li class="s3"><b>予定</b><span>カレンダー</span></li>
-<li class="s4"><b>家族への連絡</b><span>メッセージ</span></li>
-</ul>
-</div>
-<div class="aio-arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h56M48 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="aio-after">
-<p class="aio-label">MagClack なら</p>
-<div class="hub">
-<img draggable="false" src="assets/icon.png" alt="" width="256" height="256" loading="lazy">
-<p class="hub-name">MagClack</p>
-<ul class="hub-tags"><li>お便り</li><li>ToDo</li><li>予定</li><li>家族と共有</li></ul>
-</div>
-</div>
-</div>
-<dl class="aio-merits">
-<div><dt>見る場所は、ひとつだけ</dt><dd>アプリをいくつも開いて確かめなくても、MagClack を開けば、今週のお便りも、今日の ToDo も、iPhone のカレンダーの予定も目に入ります。</dd></div>
-<div><dt>お便りの期限が、そのまま予定に</dt><dd>お便りから読み取った期限は、一覧とカレンダーに並び、前の日には通知でお知らせ。手帳やメモに書き写す手間がいりません。</dd></div>
-<div><dt>家族も、同じものを見る <span class="tag">Pro</span></dt><dd>ボードを共有すれば、お便りも ToDo も家族の iPhone に同じように並びます。「あれ伝えたっけ？」と、別に連絡しなくてすみます。</dd></div>
-<div><dt>外でも、紙を探さずに</dt><dd>紙は家に置いたままでも、出先で iPhone から中身を確かめられます。しまったお便りも、本文の文字で探せます。</dd></div>
-</dl>
+<p class="aio-lead">お便りは冷蔵庫、持ち物はメモアプリ、予定はカレンダー。<br class="pc-br">見る場所がバラバラだと、確かめるだけでひと手間です。<br class="pc-br">MagClack は、お便りを中心に、期限・ToDo・予定をつなげます。</p>
+<figure class="aio-illust" aria-hidden="true"><svg class="aio-blob" viewBox="0 0 600 600" aria-hidden="true"><path d="M421 66c66 41 125 112 128 190 3 79-50 164-120 222-70 57-157 86-238 64S36 446 26 361C15 276 63 180 128 117 193 54 355 25 421 66z"/></svg><div class="aio-illust-in"><svg class="clack" viewBox="0 0 300 220" aria-hidden="true"><path d="M44 34C84 8 214 6 256 36c34 24 34 92 0 118-26 20-58 22-78 22l-10 38-24-38c-44 2-104-6-126-34C-6 112-2 60 44 34z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><text x="148" y="118" text-anchor="middle">Clack!</text></svg><img draggable="false" src="assets/hero-illust.png" alt="" width="1200" height="675" loading="lazy"></div></figure>
+<ol class="aio-rows">
+<li class="aio-row">
+<p class="note s1"><span class="note-label">これまで</span>「あのお便り、何て書いてあったっけ」。<br>中身を見るには、家に帰るしかない</p>
+<span class="aio-arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h56M48 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="aio-after"><p class="aio-label">MagClack なら</p><h3>冷蔵庫のお便りを、<br class="sp">iPhone でいつでも</h3><p>スキャンしたお便りは、紙と同じ大きさのままボードに。出先でも、細かい文字まで拡大して確かめられます。</p></div>
+</li>
+<li class="aio-row">
+<p class="note s2"><span class="note-label">これまで</span>提出の締め切りに、<br>前の晩になって気づく</p>
+<span class="aio-arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h56M48 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="aio-after"><p class="aio-label">MagClack なら</p><h3>期限を読み取って、<br class="sp">前の日の夜にお知らせ</h3><p>お便りの文字から日付を見つけて、そのまま期限に。前の日の夜に「明日が期限のお便りがあります」と通知が届きます。</p></div>
+</li>
+<li class="aio-row">
+<p class="note s3"><span class="note-label">これまで</span>お便りを見ながら、<br>持ち物をメモアプリに打ち直す</p>
+<span class="aio-arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h56M48 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="aio-after"><p class="aio-label">MagClack なら</p><h3>お便りから、そのまま ToDo に</h3><p>お便りを長押しして「ToDo を作る」。お便りの名前と期限が入った ToDo ができるので、打ち直す手間がいりません。</p></div>
+</li>
+<li class="aio-row">
+<p class="note s4"><span class="note-label">これまで</span>予定はカレンダー、お便りは冷蔵庫。<br>見る場所が別々</p>
+<span class="aio-arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h56M48 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="aio-after"><p class="aio-label">MagClack なら</p><h3>期限も ToDo も予定も、<br class="sp">ひとつのカレンダーに</h3><p>iPhone のカレンダーの予定と、お便りの期限、ToDo が同じ画面に並びます。その週の忙しさが、ひと目でわかります。</p></div>
+</li>
+<li class="aio-row">
+<p class="note s5"><span class="note-label">これまで</span>お便りの中身を、<br>家族に口で伝え直す</p>
+<span class="aio-arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M2 12h56M48 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div class="aio-after"><p class="aio-label">MagClack なら</p><h3>家族も、同じお便りを見られる <span class="tag">Pro</span></h3><p>ボードを共有すれば、家族の iPhone にも同じお便りが並びます。相手が新しく貼ったときは、通知でわかります。</p></div>
+</li>
+</ol>
+<p class="aio-close">MagClack を開けば、今週のお便りも、今日の ToDo も、明日の予定も。</p>
 </div>
 </section>
 
-<section class="features">
+<section class="features" id="features">
 <div class="wrap">
 <header class="sec-title"><p class="en" aria-hidden="true">Features</p><h2>できること</h2></header>
 <article class="feature">
@@ -165,7 +185,7 @@
 </div>
 </section>
 
-<section class="wrap usecases">
+<section class="wrap usecases" id="usecases">
 <header class="sec-title"><p class="en" aria-hidden="true">Use cases</p><h2>こんなふうに使えます</h2></header>
 <p class="uc-lead">ボードは、何枚でも分けて作れます。家のことだけでなく、仕事や友だちとの予定にも。</p>
 <div class="uc-list">
@@ -243,7 +263,7 @@
 </div>
 </section>
 
-<section class="privacy">
+<section class="privacy" id="privacy">
 <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V40C240 0 480 0 720 30s480 50 720 10v40z"/></svg>
 <div class="privacy-in">
 <div class="wrap">
@@ -261,7 +281,7 @@
 </div>
 </section>
 
-<section class="wrap pricing">
+<section class="wrap pricing" id="pricing">
 <header class="sec-title"><p class="en" aria-hidden="true">Price</p><h2>料金</h2></header>
 <div class="price-lead">
 <p class="pl-big">無料でも、毎日のお便り管理は十分。</p>
@@ -290,7 +310,7 @@
 <p class="note">月額はありません。同じ Apple ID の iPhone なら「購入を復元」で Pro を戻せます。</p>
 </section>
 
-<section class="wrap faq">
+<section class="wrap faq" id="faq">
 <header class="sec-title"><p class="en" aria-hidden="true">FAQ</p><h2>よくある質問</h2></header>
 <details><summary>無料でどこまで使えますか？</summary><p>ボード 2 枚、合計 8 枚まで貼れます。スキャン・期限・ToDo・カレンダー・手書き・フォルダは、無料で使えます。</p></details>
 <details><summary>家族や友だちと共有するには？</summary><p>MagClack Pro が必要です。ボード名のメニュー →「家族や友だちを招待」から招待します。招待された相手は、無料で参加できます。</p></details>

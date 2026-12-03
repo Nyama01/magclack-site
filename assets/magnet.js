@@ -106,7 +106,7 @@
 
   // クリック：ついてきていたマグネットを、今いる場所に貼る → 新しい色のマグネットが矢印の先に戻ってくる
   // ボタン・リンク・開閉（よくある質問）など、クリックできる所では貼らない
-  var CLICKABLE = 'a, button, summary, label, input, select, textarea, video, [role="button"], [tabindex]:not([tabindex="-1"]), .badge, .dl-fab';
+  var CLICKABLE = 'a, button, summary, label, input, select, textarea, video, [role="button"], [tabindex]:not([tabindex="-1"]), .badge, .dl-fab, .gmenu';
 
   // 画像・動画はドラッグできないようにする（クリックしたつもりで掴んでしまわないように）
   document.addEventListener('dragstart', function (e) {

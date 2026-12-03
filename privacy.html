@@ -16,12 +16,22 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="assets/magnet.js" defer></script>
+<script src="assets/menu.js" defer></script>
 </head>
 <body class="sub">
 <header class="site"><div class="wrap">
 <a class="brand" href="./"><img draggable="false" src="assets/icon.png" alt="" width="44" height="44">MagClack</a>
-<nav><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a></nav>
+<nav class="gnav" aria-label="メニュー"><a href="./#about">はじめに</a><a href="./#allinone">ひとつにまとまる</a><a href="./#features">できること</a><a href="./#usecases">使い方の例</a><a href="./#privacy">プライバシー</a><a href="./#pricing">料金</a><a href="./#faq">よくある質問</a><a class="gnav-sub" href="support.html">サポート</a></nav>
+<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gmenu"><span></span><span></span></button>
 </div></header>
+<div class="gmenu" id="gmenu" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+<div class="gm-in">
+<div class="gm-head"><a class="brand" href="./"><img draggable="false" src="assets/icon.png" alt="" width="44" height="44">MagClack</a>
+<button class="menu-close" type="button" aria-label="メニューを閉じる"><span></span><span></span></button></div>
+<ol class="gm-list"><li><a href="./#about"><span class="gm-num" aria-hidden="true">01</span><span class="gm-t"><span class="gm-en">About</span><span class="gm-ja">はじめに</span></span></a></li><li><a href="./#allinone"><span class="gm-num" aria-hidden="true">02</span><span class="gm-t"><span class="gm-en">All in one</span><span class="gm-ja">ひとつにまとまる</span></span></a></li><li><a href="./#features"><span class="gm-num" aria-hidden="true">03</span><span class="gm-t"><span class="gm-en">Features</span><span class="gm-ja">できること</span></span></a></li><li><a href="./#usecases"><span class="gm-num" aria-hidden="true">04</span><span class="gm-t"><span class="gm-en">Use cases</span><span class="gm-ja">使い方の例</span></span></a></li><li><a href="./#privacy"><span class="gm-num" aria-hidden="true">05</span><span class="gm-t"><span class="gm-en">Privacy</span><span class="gm-ja">プライバシー</span></span></a></li><li><a href="./#pricing"><span class="gm-num" aria-hidden="true">06</span><span class="gm-t"><span class="gm-en">Price</span><span class="gm-ja">料金</span></span></a></li><li><a href="./#faq"><span class="gm-num" aria-hidden="true">07</span><span class="gm-t"><span class="gm-en">FAQ</span><span class="gm-ja">よくある質問</span></span></a></li></ol>
+<p class="gm-sub"><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></p>
+</div>
+</div>
 <main class="wrap doc"><h1>MagClack プライバシーポリシー</h1>
 <p>制定日：2026年11月27日</p>
 <p>最終更新：2026年12月2日</p>
