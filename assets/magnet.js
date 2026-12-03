@@ -35,11 +35,59 @@
     requestAnimationFrame(loop);
   })();
 
-  // 「パチッ」：短い高い音（マグネットが当たる音）と、低い「コッ」を重ねる
+  // 「パチッ」：アプリと同じ 3 つの音（冷蔵庫にマグネットを付けた録音）から、ランダムに 1 つ鳴らす。
+  // 前と同じ音は続けない。音の読み込みは、マウスを動かしたときに 1 回だけ（合わせて約 90KB）
+  var SOUNDS = ['assets/sound/magnet_snap_1.wav', 'assets/sound/magnet_snap_2.wav', 'assets/sound/magnet_snap_3.wav'];
+  var VOLUME = 0.9;
+  var raw = null, decoded = null, lastIndex = -1;
+
+  // マウスを動かしたら、ファイルだけ先に取ってくる（音の準備は、クリックしたときにする）
+  function fetchSounds() {
+    if (raw || !window.fetch || !window.Promise) return;
+    raw = Promise.all(SOUNDS.map(function (url) {
+      return fetch(url).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; });
+    }));
+  }
+  document.addEventListener('mousemove', fetchSounds, { once: true, passive: true });
+
+  function decodeSounds(a) {
+    if (decoded) return decoded;
+    fetchSounds();
+    if (!raw) return null;
+    decoded = raw.then(function (list) {
+      return Promise.all(list.map(function (data) {
+        if (!data) return null;
+        // 古い Safari は Promise を返さないので、コールバックの形で呼ぶ
+        return new Promise(function (ok) { a.decodeAudioData(data, ok, function () { ok(null); }); });
+      }));
+    });
+    return decoded;
+  }
+
   function clack() {
     try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state === 'suspended') audio.resume();
+      var a = audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (a.state === 'suspended') a.resume();
+      var p = decodeSounds(a);
+      if (!p) { synthClack(a); return; }
+      p.then(function (buffers) {
+        var ready = [];
+        for (var k = 0; k < buffers.length; k++) if (buffers[k]) ready.push(k);
+        if (!ready.length) { synthClack(a); return; }
+        // ランダムに選ぶ。ただし前と同じ音は続けない（アプリと同じ）
+        var candidates = ready.length > 1 ? ready.filter(function (k) { return k !== lastIndex; }) : ready;
+        var index = candidates[Math.floor(Math.random() * candidates.length)];
+        lastIndex = index;
+        var src = a.createBufferSource(); src.buffer = buffers[index];
+        var g = a.createGain(); g.gain.value = VOLUME;
+        src.connect(g); g.connect(a.destination); src.start();
+      });
+    } catch (e) { /* 音が出せない環境では、何もしない */ }
+  }
+
+  // 音のファイルがまだ読めていないときの代わり：短い高い音と、低い「コッ」を重ねる
+  function synthClack(audio) {
+    try {
       var t = audio.currentTime;
       var len = Math.floor(audio.sampleRate * 0.04);
       var buf = audio.createBuffer(1, len, audio.sampleRate);
