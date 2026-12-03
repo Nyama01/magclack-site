@@ -17,6 +17,7 @@ img { max-width:100%; }
 .wrap { max-width:1080px; margin-left:auto; margin-right:auto; padding:0 24px; }
 h1, h2, h3 { line-height:1.45; letter-spacing:.04em; font-weight:700; margin:0; }
 .sp { display:inline; }
+.pc-br { display:none; }
 
 /* ヘッダー */
 header.site { position:absolute; top:0; left:0; right:0; z-index:5; padding:30px 0 18px; }
@@ -92,6 +93,35 @@ main > section.about { margin-top:72px; }
 .worries { list-style:none; margin:28px 0; padding:0; border-top:1px solid var(--line); }
 .worries li { padding:16px 0; border-bottom:1px solid var(--line); }
 .about-body p { margin:0 0 16px; }
+
+/* All in one（バラバラ → ひとつに） */
+main > section.allinone { margin:0; padding:96px 0 112px; background:var(--paper-2); }
+.aio-lead { margin:-12px 0 48px; font-size:1.05rem; }
+.aio-fig { display:grid; gap:28px; align-items:center; margin:0 0 64px; }
+.aio-label { margin:0 0 18px; font-size:.8rem; font-weight:700; letter-spacing:.14em; color:var(--sub); }
+.scatter { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:18px 16px; }
+.scatter li { position:relative; background:var(--white); padding:18px 16px 14px; border-radius:2px;
+  box-shadow:0 1px 2px rgba(0,0,0,.08), 0 12px 20px -16px rgba(31,37,55,.5); }
+.scatter li::before { content:""; position:absolute; top:-8px; left:50%; width:16px; height:16px; margin-left:-8px; border-radius:50%;
+  box-shadow:0 2px 2px rgba(0,0,0,.18), inset 0 -2px 0 rgba(0,0,0,.12); }
+.scatter b { display:block; font-size:1rem; }
+.scatter span { display:block; font-size:.82rem; color:var(--sub); }
+.scatter .s1 { transform:rotate(-3deg); } .scatter .s1::before { background:var(--terra); }
+.scatter .s2 { transform:rotate(2.5deg) translateY(10px); } .scatter .s2::before { background:var(--mustard); }
+.scatter .s3 { transform:rotate(1.5deg); } .scatter .s3::before { background:var(--navy); }
+.scatter .s4 { transform:rotate(-2deg) translateY(8px); } .scatter .s4::before { background:#4CAF6A; }
+.aio-arrow { color:var(--blue); width:64px; justify-self:center; transform:rotate(90deg); }
+.aio-arrow svg { display:block; width:100%; }
+.hub { background:var(--navy); color:#fff; border-radius:4px; padding:32px 24px; text-align:center; }
+.hub img { width:76px; height:76px; border-radius:18px; display:block; margin:0 auto 10px; }
+.hub-name { margin:0 0 18px; font-family:var(--en); font-weight:800; font-size:1.6rem; letter-spacing:.02em; }
+.hub-tags { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.hub-tags li { background:var(--blue); border-radius:999px; padding:3px 14px 2px; font-size:.86rem; font-weight:700; }
+.aio-merits { margin:0; display:grid; border-top:1px solid var(--line); }
+.aio-merits div { padding:22px 0; border-bottom:1px solid var(--line); }
+.aio-merits dt { font-size:1.1rem; font-weight:700; margin:0 0 6px; }
+.aio-merits dd { margin:0; color:var(--sub); }
+.aio-merits .tag { font-size:.7rem; vertical-align:3px; margin-left:4px; }
 
 /* できること */
 .features { background:#FFFFFF; padding:96px 0 0; margin:0 !important; overflow:hidden; }
@@ -314,6 +344,7 @@ footer .tm { font-size:.72rem; }
 /* 広い画面 */
 @media (min-width:820px) {
   .sp { display:none; }
+  .pc-br { display:inline; }
   .hero { padding:164px 0 150px; }
   .blob-d { width:340px; left:-190px; top:auto; bottom:-150px; }
   .hero-wave { height:90px; }
@@ -331,6 +362,9 @@ footer .tm { font-size:.72rem; }
   .about-grid { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:64px; align-items:center; }
   .about-illust { max-width:500px; margin:0; }
   .about-body { margin-left:auto; }
+  .aio-fig { grid-template-columns:minmax(0,1fr) 72px minmax(0,.8fr); gap:32px; }
+  .aio-arrow { transform:none; width:72px; }
+  .aio-merits { grid-template-columns:1fr 1fr; column-gap:56px; }
   .feature { grid-template-columns:1fr 1fr; gap:72px; padding:88px 0; }
   .feature.rev .f-text { order:2; }
   .more-list { grid-template-columns:1fr 1fr; column-gap:56px; }
@@ -391,15 +425,16 @@ img, video, svg, .phone, .board, .hero-art, .about-illust {
 /* 右下に常に出す、ダウンロードへのボタン */
 html { scroll-behavior:smooth; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-.dl-fab { position:fixed; right:20px; bottom:20px; z-index:40; display:inline-flex; align-items:center; gap:10px;
-  padding:8px 20px 8px 8px; border-radius:999px; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.2;
-  box-shadow:0 0 0 2px #fff, 0 12px 26px -10px rgba(30,42,79,.7), 0 2px 4px rgba(30,42,79,.2); transition:transform .2s, box-shadow .2s; }
-.dl-fab:hover { transform:translateY(-2px); box-shadow:0 0 0 2px #fff, 0 16px 30px -10px rgba(30,42,79,.75), 0 2px 4px rgba(30,42,79,.2); }
-.dl-fab img { width:32px; height:32px; border-radius:8px; background:#fff; }
-.dl-fab span { display:flex; flex-direction:column; letter-spacing:.06em; }
-.dl-fab small { font-size:.66rem; font-weight:700; opacity:.85; letter-spacing:.08em; }
-footer { padding-bottom:96px; }
+.dl-fab { position:fixed; right:24px; bottom:24px; z-index:40; display:inline-flex; align-items:center; gap:14px;
+  padding:12px 34px 12px 12px; border-radius:999px; background:#2F86FF; color:#fff; text-decoration:none; font-weight:700; font-size:1.08rem; line-height:1.25;
+  box-shadow:0 0 0 3px #fff, 0 14px 30px -10px rgba(30,42,79,.6), 0 2px 4px rgba(30,42,79,.2); transition:transform .2s, box-shadow .2s, background .2s; }
+.dl-fab:hover { background:#1F78F2; transform:translateY(-2px); box-shadow:0 0 0 3px #fff, 0 18px 34px -10px rgba(30,42,79,.65), 0 2px 4px rgba(30,42,79,.2); }
+.dl-fab img { width:46px; height:46px; border-radius:11px; background:#fff; }
+.dl-fab span { display:flex; flex-direction:column; gap:2px; letter-spacing:.06em; }
+.dl-fab small { font-size:.72rem; font-weight:700; opacity:.9; letter-spacing:.08em; }
+footer { padding-bottom:120px; }
 @media (max-width:520px) {
-  .dl-fab { right:14px; bottom:14px; padding:6px 16px 6px 6px; font-size:.85rem; }
-  .dl-fab img { width:28px; height:28px; }
+  .dl-fab { right:14px; bottom:14px; gap:12px; padding:10px 26px 10px 10px; font-size:.98rem; }
+  .dl-fab img { width:40px; height:40px; border-radius:10px; }
+}
 }
