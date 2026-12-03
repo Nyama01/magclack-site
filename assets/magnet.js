@@ -57,8 +57,21 @@
   }
 
   // クリック：ついてきていたマグネットを、今いる場所に貼る → 新しい色のマグネットが矢印の先に戻ってくる
+  // ボタン・リンク・開閉（よくある質問）など、クリックできる所では貼らない
+  var CLICKABLE = 'a, button, summary, label, input, select, textarea, video, [role="button"], [tabindex]:not([tabindex="-1"]), .badge, .dl-fab';
+
+  // 画像・動画はドラッグできないようにする（クリックしたつもりで掴んでしまわないように）
+  document.addEventListener('dragstart', function (e) {
+    if (e.target.closest && e.target.closest('img, video, svg, .phone, .board')) e.preventDefault();
+  });
+  // マグネットを続けて貼るとき、ダブルクリック扱いで文字が選択されないようにする
+  document.addEventListener('mousedown', function (e) {
+    if (e.detail > 1 && !(e.target.closest && e.target.closest(CLICKABLE))) e.preventDefault();
+  });
+
   document.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || e.pointerType !== 'mouse') return;
+    if (e.target.closest && e.target.closest(CLICKABLE)) return;
     var m = document.createElement('span');
     m.className = 'mag-drop' + (reduceMotion ? '' : ' snap');
     m.style.left = (x + window.scrollX) + 'px';
