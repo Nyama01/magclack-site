@@ -353,6 +353,8 @@ main > section.allinone { margin:0; padding:96px 0 112px; background:var(--paper
 .ptable .pp { font-family:var(--en); font-weight:700; font-size:2.3rem; line-height:1.1; margin:4px 0 2px; }
 .ptable .pp small { font-family:var(--ja); font-size:.9rem; margin-left:3px; }
 .ptable .pd { font-size:.72rem; opacity:.9; }
+.ptable .ph span.pnote span { display:inline-block; white-space:nowrap; }
+.ptable .ph span.pnote { display:inline-block; background:var(--mustard); color:var(--navy); font-size:.7rem; font-weight:700; letter-spacing:.04em; line-height:1; padding:5px 10px; border-radius:999px; margin:8px 0 0; }
 .ptable tbody tr:nth-child(odd) { background:#F8F5EF; }
 .ptable tbody th { text-align:left; font-weight:700; font-size:.92rem; padding:14px 10px 14px 18px; }
 .ptable .rl { display:flex; gap:12px; align-items:flex-start; }
@@ -446,6 +448,7 @@ footer .tm { font-size:.72rem; }
   .ptable .pp { font-size:1.7rem; }
   .ptable .pp small { font-size:.7rem; }
   .ptable .pd { font-size:.6rem; }
+  .ptable .ph span.pnote { font-size:.58rem; line-height:1.3; padding:3px 6px; letter-spacing:0; margin-top:6px; border-radius:6px; }
   .ptable tbody th { padding:12px 6px 12px 12px; font-size:.84rem; }
   .ptable .rl { gap:8px; }
   .ptable .pi { width:18px; height:18px; }
