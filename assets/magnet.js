@@ -38,8 +38,30 @@
   // 「パチッ」：アプリと同じ 3 つの音（冷蔵庫にマグネットを付けた録音）から、ランダムに 1 つ鳴らす。
   // 前と同じ音は続けない。音の読み込みは、マウスを動かしたときに 1 回だけ（合わせて約 90KB）
   var SOUNDS = ['assets/sound/magnet_snap_1.wav', 'assets/sound/magnet_snap_2.wav', 'assets/sound/magnet_snap_3.wav'];
-  var VOLUME = 0.9;
-  var raw = null, decoded = null, lastIndex = -1;
+  // 音量：3 つの音の大きさを、真ん中の大きさの音にそろえてから、全体を 80% にする
+  var VOLUME = 0.8;
+  var raw = null, decoded = null, gains = [], lastIndex = -1;
+
+  // 音の大きさ：いちばん大きい 50 ミリ秒の RMS（短い「パチッ」なので、無音の長さに左右されないように）
+  function loudness(buffer) {
+    var d = buffer.getChannelData(0), win = Math.max(1, Math.round(buffer.sampleRate * 0.05));
+    var sum = 0, best = 0;
+    for (var i = 0; i < d.length; i++) {
+      sum += d[i] * d[i];
+      if (i >= win) sum -= d[i - win] * d[i - win];
+      if (sum > best) best = sum;
+    }
+    return Math.sqrt(best / Math.min(win, d.length));
+  }
+
+  // それぞれの音にかける倍率：真ん中の大きさ ÷ その音の大きさ
+  function levelGains(buffers) {
+    var levels = buffers.map(function (b) { return b ? loudness(b) : 0; });
+    var sorted = levels.filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
+    if (!sorted.length) return levels.map(function () { return 1; });
+    var target = sorted[Math.floor((sorted.length - 1) / 2)];
+    return levels.map(function (v) { return v > 0 ? target / v : 1; });
+  }
 
   // マウスを動かしたら、ファイルだけ先に取ってくる（音の準備は、クリックしたときにする）
   function fetchSounds() {
@@ -59,7 +81,7 @@
         if (!data) return null;
         // 古い Safari は Promise を返さないので、コールバックの形で呼ぶ
         return new Promise(function (ok) { a.decodeAudioData(data, ok, function () { ok(null); }); });
-      }));
+      })).then(function (buffers) { gains = levelGains(buffers); return buffers; });
     });
     return decoded;
   }
@@ -79,7 +101,7 @@
         var index = candidates[Math.floor(Math.random() * candidates.length)];
         lastIndex = index;
         var src = a.createBufferSource(); src.buffer = buffers[index];
-        var g = a.createGain(); g.gain.value = VOLUME;
+        var g = a.createGain(); g.gain.value = VOLUME * (gains[index] || 1);
         src.connect(g); g.connect(a.destination); src.start();
       });
     } catch (e) { /* 音が出せない環境では、何もしない */ }
